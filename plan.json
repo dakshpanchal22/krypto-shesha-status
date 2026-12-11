@@ -31,7 +31,7 @@
   "inProgress": [
     {
       "title": "Network-states pass, remaining panels",
-      "detail": "Derivatives is fixed and being proven; network, options, futures, asset profile, forward read, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
+      "detail": "Network, options, futures, asset profile, forward read, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
     }
   ],
   "next": [
@@ -46,8 +46,8 @@
   ],
   "missing": [
     {
-      "title": "Kraken error rate is not measured",
-      "detail": "Kraken failed often enough for a visitor to notice. A live probe of 6 pairs and 6 concurrent requests all returned 200 in 165-193ms and no retry-after, so the rate could not be reproduced or measured. The panel now shows one line and a retry while the other four venues stay up. Not fixed, because there is no measurement to fix against."
+      "title": "Kraken's error rate is not measured here",
+      "detail": "Kraken failed often enough for a visitor to notice. A live probe from this machine of 6 pairs and 6 concurrent requests all returned 200 in 165-193ms with no retry-after, so the rate could not be reproduced. The panel shows one line and a retry while the other four venues stay up. The honest wording is that it is not measured here, not that it cannot be measured: a visitor who sees it can trigger it from their own browser, and a timestamp and a capture would let it be measured."
     },
     {
       "title": "Options reads one venue",
@@ -77,6 +77,10 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T17:36:00+05:30",
+      "what": "Removed DerivativesPanel.tsx: nothing imported it, its data and figures are all shared with the live funding panel and F9 Futures, so it was a stale duplicate rather than a feature."
+    },
     {
       "at": "2026-12-11T17:32:00+05:30",
       "what": "Derivatives: no raw venue error text, no endless loading line after a failed first read, and the failure said once with a retry."
