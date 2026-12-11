@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T18:34:00+05:30",
+  "updated": "2026-12-11T18:45:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
-  "focus": "The network-states pass: every panel must show one true line while it loads, when it fails and when the answer is empty, and offer a retry that re-fetches. Spot, screener, funding, news, watchlist, liquidations, forward read, network, options, futures, asset profile and risk are proven. Paper and alerts remain.",
+  "focus": "The network-states pass is finished: spot, screener, funding, news, watchlist, liquidations, forward read, network, options, futures, asset profile, risk, paper and alerts were each forced and proven on the served bundle. Two cases needed a dead price feed and could not be forced from this browser; they are named below rather than counted as proven.",
   "done": [
     {
       "title": "Spot venues: all three states proven",
@@ -58,18 +58,26 @@
     {
       "title": "Risk: inputs forced, two defects fixed",
       "evidence": "A blank maintenance margin used to compute the liquidation price from 0% while claiming the visitor set it; it now uses the 0.5% default and says so. Fees above the stop distance are stated in words. Nothing entered, zero and negative risk, and a position larger than the balance were already refused or named."
+    },
+    {
+      "title": "Paper: fill, oversize refusal, stale-quote refusal and reload proven",
+      "evidence": "A fill books at market +5bps and a 10bps fee and shows the position; an order larger than the cash is refused with \"Not enough fake cash for this order (no leverage in paper mode)\"; a quote 150s old is refused with \"The last print is 150s old, so there is no fill at a stale quote\" and nothing is booked; the position and cash survive a full page reload from browser storage. There is no cancel in this panel: a position is closed by trading the other way or by reset."
+    },
+    {
+      "title": "Alerts: fires in-tab, a rule already true at creation, and the closed-tab limit",
+      "evidence": "A rule whose condition was already true fired at once and logged \"6:40:47 PM BTCUSDT: price rises above 1\"; after a full reload the rules and the log survive, the pending rule reads armed, and the panel states that a closed tab checks nothing and a rule that would have fired stays silent with no after-the-fact notice."
     }
   ],
   "inProgress": [
     {
-      "title": "Network-states pass, remaining panels",
-      "detail": "Paper and alerts have not been forced yet. A state that has not been forced is not built."
+      "title": "Not forced: a dead price feed",
+      "detail": "Paper with no price at all, and an alert whose pair has no live price, both need the price feed to stop. The feed could not be stopped from this browser, and an unknown symbol cannot be selected, so these two states are unit-tested but not captured."
     }
   ],
   "next": [
     {
-      "title": "Finish the states pass in order",
-      "detail": "Paper, alerts. Force each source to fail and to hang, fix what forcing finds, capture what a visitor sees."
+      "title": "Wait for the parent to pick the next milestone",
+      "detail": "The states pass is complete apart from the two dead-feed cases. Nothing past this list was started."
     },
     {
       "title": "Then the paper and alerts review",
@@ -109,6 +117,10 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T18:45:00+05:30",
+      "what": "Paper and alerts proven on index-1DGUOT7b.js: a fill, an oversize refusal, a stale quote refused with its age, persistence across a reload, an alert firing in-tab, and the closed-tab limit stated plainly."
+    },
     {
       "at": "2026-12-11T18:34:00+05:30",
       "what": "Risk proven on index-DLg7MOZt.js: the blank maintenance margin no longer reads as a 0% the visitor never set, and a fee-heavy stop says the fees dwarf the move."
