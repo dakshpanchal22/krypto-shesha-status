@@ -78,6 +78,10 @@
   },
   "recent": [
     {
+      "at": "2026-12-11T17:24:00+05:30",
+      "what": "Watchlist: the failure is said once, the footer no longer repeats it, and an answer with no usable pairs says so instead of showing dots."
+    },
+    {
       "at": "2026-12-11T17:20:00+05:30",
       "what": "The project status page moved to its own repository (krypto-shesha-status) so the terminal repo holds only the terminal."
     },
