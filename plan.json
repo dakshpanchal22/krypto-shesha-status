@@ -31,7 +31,7 @@
   "inProgress": [
     {
       "title": "Network-states pass, remaining panels",
-      "detail": "Network, options, futures, asset profile, forward read, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
+      "detail": "Network, options, futures, asset profile, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
     }
   ],
   "next": [
@@ -77,6 +77,10 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T17:39:00+05:30",
+      "what": "Forward read: a failed ask now says no reading came back, in plain words, with a retry that re-asks the model."
+    },
     {
       "at": "2026-12-11T17:36:00+05:30",
       "what": "Removed DerivativesPanel.tsx: nothing imported it, its data and figures are all shared with the live funding panel and F9 Futures, so it was a stale duplicate rather than a feature."
