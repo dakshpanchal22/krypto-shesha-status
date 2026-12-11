@@ -31,7 +31,7 @@
   "inProgress": [
     {
       "title": "Network-states pass, remaining panels",
-      "detail": "Liquidations is fixed and being proven; derivatives, network, options, futures, asset profile, forward read, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
+      "detail": "Derivatives is fixed and being proven; network, options, futures, asset profile, forward read, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
     }
   ],
   "next": [
@@ -77,6 +77,14 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T17:32:00+05:30",
+      "what": "Derivatives: no raw venue error text, no endless loading line after a failed first read, and the failure said once with a retry."
+    },
+    {
+      "at": "2026-12-11T17:31:00+05:30",
+      "what": "Liquidations: the table's verdict is a pure function with tests, so the empty branch is proven by test even though no venue will answer with nothing."
+    },
     {
       "at": "2026-12-11T17:28:00+05:30",
       "what": "Liquidations: the first load uses the shared capped line with a retry, a venue's raw error text is gone, the failure is said once, and an all-failed or empty answer says which it is."
