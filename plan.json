@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T17:12:00+05:30",
+  "updated": "2026-12-11T18:20:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
-  "focus": "The network-states pass: every panel must show one true line while it loads, when it fails and when the answer is empty, and offer a retry that re-fetches. Spot, screener, funding and news are proven. The rest are being forced one at a time.",
+  "focus": "The network-states pass: every panel must show one true line while it loads, when it fails and when the answer is empty, and offer a retry that re-fetches. Spot, screener, funding, news, watchlist, liquidations, forward read, network, options and futures are proven. Asset profile, risk, paper and alerts remain.",
   "done": [
     {
       "title": "Spot venues: all three states proven",
@@ -26,6 +26,30 @@
     {
       "title": "Risk tools reviewed",
       "evidence": "Position sizing, liquidation distance and the refusal to put a venue's name on an estimate were checked by hand."
+    },
+    {
+      "title": "Watchlist: failure and empty proven",
+      "evidence": "A rejected read says the list could not be read and offers a retry; an empty answer says empty. A raw fetch error string was removed from the failure line."
+    },
+    {
+      "title": "Liquidations: failure proven",
+      "evidence": "When every venue fails the panel says there is no measured count and names the venues; a zero is never printed for an unread market."
+    },
+    {
+      "title": "Forward read: failure proven",
+      "evidence": "A rejected read says it could not be read and offers a retry, in plain words rather than the browser error."
+    },
+    {
+      "title": "Network: failure proven",
+      "evidence": "Each source fails on its own line with a retry; a source that answered with nothing usable is not described as healthy."
+    },
+    {
+      "title": "Options: failure proven",
+      "evidence": "Every external request rejected: one failure voice, no raw Deribit errors, and an unread volatility index shows unknown rather than zero daily closes."
+    },
+    {
+      "title": "Futures: failure proven",
+      "evidence": "Every venue reads unavailable with no raw fetch text in the candle line or the venue probe note; the cascade and liquidation lines name what did not answer."
     }
   ],
   "inProgress": [
@@ -37,7 +61,7 @@
   "next": [
     {
       "title": "Finish the states pass in order",
-      "detail": "Liquidations, derivatives, network, options, futures, asset profile, forward read, risk, paper, alerts. Force each source to fail and to hang, fix what forcing finds, capture what a visitor sees."
+      "detail": "Asset profile, risk, paper, alerts. Force each source to fail and to hang, fix what forcing finds, capture what a visitor sees."
     },
     {
       "title": "Then the paper and alerts review",
