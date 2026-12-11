@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T18:27:00+05:30",
+  "updated": "2026-12-11T18:34:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
-  "focus": "The network-states pass: every panel must show one true line while it loads, when it fails and when the answer is empty, and offer a retry that re-fetches. Spot, screener, funding, news, watchlist, liquidations, forward read, network, options, futures and asset profile are proven. Risk, paper and alerts remain.",
+  "focus": "The network-states pass: every panel must show one true line while it loads, when it fails and when the answer is empty, and offer a retry that re-fetches. Spot, screener, funding, news, watchlist, liquidations, forward read, network, options, futures, asset profile and risk are proven. Paper and alerts remain.",
   "done": [
     {
       "title": "Spot venues: all three states proven",
@@ -54,18 +54,22 @@
     {
       "title": "Asset profile: failure proven",
       "evidence": "Every external read rejected: the profile, the price history and the news each say in plain words that the read did not land, the section coverage table marks each missing section unavailable with its own note, and no raw fetch text reaches the page."
+    },
+    {
+      "title": "Risk: inputs forced, two defects fixed",
+      "evidence": "A blank maintenance margin used to compute the liquidation price from 0% while claiming the visitor set it; it now uses the 0.5% default and says so. Fees above the stop distance are stated in words. Nothing entered, zero and negative risk, and a position larger than the balance were already refused or named."
     }
   ],
   "inProgress": [
     {
       "title": "Network-states pass, remaining panels",
-      "detail": "Risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
+      "detail": "Paper and alerts have not been forced yet. A state that has not been forced is not built."
     }
   ],
   "next": [
     {
       "title": "Finish the states pass in order",
-      "detail": "Risk, paper, alerts. Force each source to fail and to hang, fix what forcing finds, capture what a visitor sees."
+      "detail": "Paper, alerts. Force each source to fail and to hang, fix what forcing finds, capture what a visitor sees."
     },
     {
       "title": "Then the paper and alerts review",
@@ -105,6 +109,10 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T18:34:00+05:30",
+      "what": "Risk proven on index-DLg7MOZt.js: the blank maintenance margin no longer reads as a 0% the visitor never set, and a fee-heavy stop says the fees dwarf the move."
+    },
     {
       "at": "2026-12-11T18:27:00+05:30",
       "what": "Asset profile failure proven on index-CE7gTlZw.js; the profile, price history and news reads now say the read did not land instead of printing the browser error."
