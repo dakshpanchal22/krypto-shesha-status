@@ -31,7 +31,7 @@
   "inProgress": [
     {
       "title": "Network-states pass, remaining panels",
-      "detail": "Liquidations, derivatives, network, options, futures, asset profile, forward read, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
+      "detail": "Liquidations is fixed and being proven; derivatives, network, options, futures, asset profile, forward read, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
     }
   ],
   "next": [
@@ -77,6 +77,10 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T17:28:00+05:30",
+      "what": "Liquidations: the first load uses the shared capped line with a retry, a venue's raw error text is gone, the failure is said once, and an all-failed or empty answer says which it is."
+    },
     {
       "at": "2026-12-11T17:24:00+05:30",
       "what": "Watchlist: the failure is said once, the footer no longer repeats it, and an answer with no usable pairs says so instead of showing dots."
