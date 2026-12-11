@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T18:45:00+05:30",
+  "updated": "2026-12-11T18:56:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
-  "focus": "The network-states pass is finished: spot, screener, funding, news, watchlist, liquidations, forward read, network, options, futures, asset profile, risk, paper and alerts were each forced and proven on the served bundle. Two cases needed a dead price feed and could not be forced from this browser; they are named below rather than counted as proven.",
+  "focus": "The logo intro is the first paint and not a gate: it paints from plain HTML before any JavaScript, leaves the moment the chart is ready, and a click or key leaves it at once. The network-states pass is finished apart from two dead-feed cases that could not be forced.",
   "done": [
     {
       "title": "Spot venues: all three states proven",
@@ -66,12 +66,20 @@
     {
       "title": "Alerts: fires in-tab, a rule already true at creation, and the closed-tab limit",
       "evidence": "A rule whose condition was already true fired at once and logged \"6:40:47 PM BTCUSDT: price rises above 1\"; after a full reload the rules and the log survive, the pending rule reads armed, and the panel states that a closed tab checks nothing and a rule that would have fired stays silent with no after-the-fact notice."
+    },
+    {
+      "title": "Logo intro: paints first, leaves when the chart is ready, skippable",
+      "evidence": "Measured on the served bundle index-DEiKnN6I.js: first paint 164ms, first contentful paint 396ms, app bundle 125-260ms, chart visible 1101ms and the intro dismissed at the same 1101ms, so it never sits in front of a ready chart. The splash is plain HTML and CSS in index.html, so it paints before any JavaScript runs. A click, tap or any key leaves it at once. The 12s maximum is a trap-preventer, and if the app never mounts the inline failsafe says \"Still loading. Check your connection, or click to skip.\" rather than going blank."
     }
   ],
   "inProgress": [
     {
       "title": "Not forced: a dead price feed",
       "detail": "Paper with no price at all, and an alert whose pair has no live price, both need the price feed to stop. The feed could not be stopped from this browser, and an unknown symbol cannot be selected, so these two states are unit-tested but not captured."
+    },
+    {
+      "title": "Not measured: the intro on a throttled connection",
+      "detail": "This browser surface has no network throttling, so the throttled number is modelled from the measured bytes (61,932 byte page, 663,461 byte bundle) rather than measured. The design guarantee is what was proven: the intro leaves when the chart paints and any click skips it."
     }
   ],
   "next": [
@@ -117,6 +125,10 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T18:56:00+05:30",
+      "what": "Logo intro shortened and made skippable, with performance marks proving it paints first and leaves when the chart is ready. Captures of the intro, the cross-fade over an already-painted chart, and the terminal after it."
+    },
     {
       "at": "2026-12-11T18:45:00+05:30",
       "what": "Paper and alerts proven on index-1DGUOT7b.js: a fill, an oversize refusal, a stale quote refused with its age, persistence across a reload, an alert firing in-tab, and the closed-tab limit stated plainly."
