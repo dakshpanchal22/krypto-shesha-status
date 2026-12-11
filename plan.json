@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T19:52:00+05:30",
+  "updated": "2026-12-11T20:08:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
-  "focus": "The terminal works on a phone: at 390px nothing scrolls sideways, every control is at least 32px in both directions, and the chart, the panels and the tool rows all stack in one column. Chart marks read off the same engine state the panels use. The logo intro is the first paint and not a gate. The network-states pass is finished apart from two dead-feed cases that could not be forced.",
+  "focus": "A stranger who opens the link sees a product, not a chart: the root is a landing page that says what this is in plain words, shows one honest screenshot of the terminal, and gets out of the way with one button into /terminal/. Phone width first. The terminal itself works at 390px with no sideways scroll, and chart marks read off the same engine state the panels use.",
   "done": [
     {
       "title": "Spot venues: all three states proven",
@@ -82,6 +82,10 @@
     {
       "title": "Fill arrow pinned when its timestamp is off the visible window",
       "evidence": "A fill whose time falls outside the candles on screen is pinned to the edge it lies past, with an arrow in its label saying which way, instead of being dropped. Four unit tests cover inside, past the right edge, past the left edge and a plot narrower than the mark. Proven by tests and by the code being in the deployed bundle, not by a capture: the capture run had the fill inside the window."
+    },
+    {
+      "title": "Front door: a landing page at the root, the terminal at /terminal/",
+      "evidence": "Served and checked on both paths after the deploy, not assumed from the config: the root returns the landing page and /terminal/ returns 200 and boots the app bundle terminal-D5vs5q_2.js. The landing page is static HTML with no JavaScript: one sentence on what it is, one button into the terminal (a second at the foot of the page), one screenshot of the terminal taken from the served build with a clean browser profile, and three plain lists of what the terminal does. No metrics, no user counts, no trust claims, nothing that cannot be backed. Captures at 390 and 1280 of the landing page and of the click through into the terminal. The brand splash stays on the terminal; the landing page uses the same mark with a half-second fade and nothing gating the first paint, because a front door that makes you wait has already lost the visitor."
     }
   ],
   "inProgress": [
@@ -228,6 +232,10 @@
     {
       "at": "2026-12-11T19:50:00+05:30",
       "what": "Phone layout proven at 390px, plus the fill arrow pinned to the edge when its fill is off-window."
+    },
+    {
+      "at": "2026-12-11T20:06:00+05:30",
+      "what": "Front door: landing page at the site root, terminal moved to /terminal/, both paths checked on the served site."
     }
   ]
 }
