@@ -31,7 +31,7 @@
   "inProgress": [
     {
       "title": "Network-states pass, remaining panels",
-      "detail": "Network, options, futures, asset profile, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
+      "detail": "Options, futures, asset profile, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
     }
   ],
   "next": [
@@ -77,6 +77,10 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T17:42:00+05:30",
+      "what": "Network: a failed DefiLlama or gas read names the figure that is missing instead of printing the error text."
+    },
     {
       "at": "2026-12-11T17:39:00+05:30",
       "what": "Forward read: a failed ask now says no reading came back, in plain words, with a retry that re-asks the model."
