@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T18:56:00+05:30",
+  "updated": "2026-12-11T19:12:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
-  "focus": "The logo intro is the first paint and not a gate: it paints from plain HTML before any JavaScript, leaves the moment the chart is ready, and a click or key leaves it at once. The network-states pass is finished apart from two dead-feed cases that could not be forced.",
+  "focus": "Chart marks read off the same engine state the panels use: a paper fill draws its entry line and label at its price and time, an open position marks its entry, and a live alert rule draws its level and drops it once it fires. The logo intro is the first paint and not a gate. The network-states pass is finished apart from two dead-feed cases that could not be forced.",
   "done": [
     {
       "title": "Spot venues: all three states proven",
@@ -70,9 +70,17 @@
     {
       "title": "Logo intro: paints first, leaves when the chart is ready, skippable",
       "evidence": "Measured on the served bundle index-DEiKnN6I.js: first paint 164ms, first contentful paint 396ms, app bundle 125-260ms, chart visible 1101ms and the intro dismissed at the same 1101ms, so it never sits in front of a ready chart. The splash is plain HTML and CSS in index.html, so it paints before any JavaScript runs. A click, tap or any key leaves it at once. The 12s maximum is a trap-preventer, and if the app never mounts the inline failsafe says \"Still loading. Check your connection, or click to skip.\" rather than going blank."
+    },
+    {
+      "title": "Chart marks: fills, position entry and alert levels drawn from the panels' own state",
+      "evidence": "On the served bundle index-Dr7G8no_.js a paper fill (0.01 BTC long at 46,705.11) draws its entry line and label on the chart at its price and time; a rule \"price above 46,691\" and a rule \"price below 46,656\" each draw their level. The above rule then fired (log: \"BTCUSDT: price rises above 46691\") and its line left the chart while the still-armed below rule kept its line, and a rule already true at creation (above 46,000) fired at once and never drew a line. After a full reload the entry line and the armed rule's level come back from browser storage. The marks are derived from the same ct-paper-v1 and ct-alert-rules-v1 records the panels render, refreshed by one change event, so there is no second copy of the state."
     }
   ],
   "inProgress": [
+    {
+      "title": "Decided: the chart draws no liquidation line",
+      "detail": "The paper book has no leverage, so a position is paid in full and a 1x liquidation price sits about 99% away from entry. A line there could never be reached, so the chart shows the level as a note instead: \"No liquidation line: the paper book has no leverage, so this long liquidates at X, 99% away.\" A drawn liquidation line needs a leverage input in the paper book first."
+    },
     {
       "title": "Not forced: a dead price feed",
       "detail": "Paper with no price at all, and an alert whose pair has no live price, both need the price feed to stop. The feed could not be stopped from this browser, and an unknown symbol cannot be selected, so these two states are unit-tested but not captured."
@@ -85,7 +93,7 @@
   "next": [
     {
       "title": "Wait for the parent to pick the next milestone",
-      "detail": "The states pass is complete apart from the two dead-feed cases. Nothing past this list was started."
+      "detail": "The states pass and the chart marks are closed apart from the dead-feed cases and the throttled intro timing. Nothing past this list was started."
     },
     {
       "title": "Then the paper and alerts review",
@@ -119,9 +127,9 @@
     }
   ],
   "tests": {
-    "count": 802,
+    "count": 814,
     "files": 56,
-    "at": "2026-12-11T17:08:00+05:30",
+    "at": "2026-12-11T19:05:00+05:30",
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
@@ -204,6 +212,10 @@
     {
       "at": "2026-12-11T11:45:00+05:30",
       "what": "Funding: three distinct endings, and raw venue errors removed from the missing-venues sentence."
+    },
+    {
+      "at": "2026-12-11T19:05:00+05:30",
+      "what": "Chart marks: paper fills, position entry and alert levels drawn on the chart from the panels' own stored state."
     }
   ]
 }
