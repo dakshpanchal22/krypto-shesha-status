@@ -31,7 +31,7 @@
   "inProgress": [
     {
       "title": "Network-states pass, remaining panels",
-      "detail": "Options, futures, asset profile, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
+      "detail": "Asset profile, risk, paper and alerts have not been forced yet. A state that has not been forced is not built."
     }
   ],
   "next": [
@@ -77,6 +77,10 @@
     "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-11T18:05:00+05:30",
+      "what": "Options and futures: one failure voice each, no raw Deribit error text, every loading line capped with a retry, and an unread volatility index shows unknown rather than zero closes."
+    },
     {
       "at": "2026-12-11T17:42:00+05:30",
       "what": "Network: a failed DefiLlama or gas read names the figure that is missing instead of printing the error text."
