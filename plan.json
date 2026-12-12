@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T20:08:00+05:30",
+  "updated": "2026-12-12T06:20:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
-  "focus": "A stranger who opens the link sees a product, not a chart: the root is a landing page that says what this is in plain words, shows one honest screenshot of the terminal, and gets out of the way with one button into /terminal/. Phone width first. The terminal itself works at 390px with no sideways scroll, and chart marks read off the same engine state the panels use.",
+  "focus": "Every line the asset profile used to leave blank now either shows a real value from a free public source or says in one sentence why it cannot. Venues come from CoinGecko's ticker list, TVL and chains from DeFiLlama, holder count and top-10 concentration from Blockscout's keyless Ethereum explorer. The front door and the phone layout are done. The terminal never places an order.",
   "done": [
     {
       "title": "Spot venues: all three states proven",
@@ -86,9 +86,17 @@
     {
       "title": "Front door: a landing page at the root, the terminal at /terminal/",
       "evidence": "Served and checked on both paths after the deploy, not assumed from the config: the root returns the landing page and /terminal/ returns 200 and boots the app bundle terminal-D5vs5q_2.js. The landing page is static HTML with no JavaScript: one sentence on what it is, one button into the terminal (a second at the foot of the page), one screenshot of the terminal taken from the served build with a clean browser profile, and three plain lists of what the terminal does. No metrics, no user counts, no trust claims, nothing that cannot be backed. Captures at 390 and 1280 of the landing page and of the click through into the terminal. The brand splash stays on the terminal; the landing page uses the same mark with a half-second fade and nothing gating the first paint, because a front door that makes you wait has already lost the visitor."
+    },
+    {
+      "title": "Blank spots closed: venues, protocol TVL and chains, holder distribution",
+      "evidence": "On the served bundle terminal-XynKoUEq.js, read off the page in the same command as the capture: the asset profile's Venues table lists twelve venues for bitcoin with live prices and volumes (CoinUp.io 3.36B, BloFin 2.10B, BTCC 1.97B, Pionex 1.58B, Binance 1.31B and seven more), from CoinGecko's public ticker list; the Protocol panel shows AAVE at 13.60B total value locked, +1.59% over 7 days, deployed on 12 chains, from DeFiLlama; the Holders panel shows Chainlink at 1,022,108 holders on Ethereum with the ten largest addresses holding 29.8% of supply, from Blockscout with no key. The section table now reads available for sections 5, 8, 9 and 14 with those sources, and the only section still marked not available is 12, historical events. Matching is guarded: DeFiLlama is queried with the CoinGecko id as its slug and used only when the protocol's symbol or name matches, with a test for the case where the slug resolves to a different asset."
     }
   ],
   "inProgress": [
+    {
+      "title": "Named, not built: historical events",
+      "detail": "Section 12 says why: there is no free structured feed of listing dates, upgrades and incidents that this terminal can trust, so the profile shows the genesis date and the news desk instead. If a trustworthy free feed turns up it gets built; until then the sentence stands rather than a dash."
+    },
     {
       "title": "Decided: the chart draws no liquidation line",
       "detail": "The paper book has no leverage, so a position is paid in full and a 1x liquidation price sits about 99% away from entry. A line there could never be reached, so the chart shows the level as a note instead: \"No liquidation line: the paper book has no leverage, so this long liquidates at X, 99% away.\" A drawn liquidation line needs a leverage input in the paper book first."
@@ -139,10 +147,10 @@
     }
   ],
   "tests": {
-    "count": 699,
+    "count": 714,
     "files": 51,
-    "at": "2026-12-11T19:45:00+05:30",
-    "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser. The earlier 814 in 56 counted a duplicate copy of five test files from stale compiled .js files; those are deleted and the real suite is 699 in 51."
+    "at": "2026-12-12T06:15:00+05:30",
+    "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
   },
   "recent": [
     {
@@ -236,6 +244,10 @@
     {
       "at": "2026-12-11T20:06:00+05:30",
       "what": "Front door: landing page at the site root, terminal moved to /terminal/, both paths checked on the served site."
+    },
+    {
+      "at": "2026-12-12T06:16:00+05:30",
+      "what": "Blank spots closed: venue listings, protocol TVL and chains, holder distribution, each on a free keyless source."
     }
   ]
 }
