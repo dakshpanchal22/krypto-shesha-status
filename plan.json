@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T18:36:00+05:30",
+  "updated": "2026-12-13T19:30:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
   "focus": "The terminal now opens as an institutional chart, not a retail one: clean price and volume, the textbook overlays and the rule-based signal panel off by default and one CLASSIC click away, and the price pane measured from the screen so the whole chart fits above the fold at 1600x813. The assistant answers from the chart, the six streamed pairs and their perpetual funding. The terminal never places an order and never shows a forecast without a measured hit rate behind it.",
   "done": [
@@ -134,6 +134,22 @@
     {
       "title": "Composable panels: side placement, order, and a saved layout",
       "evidence": "A workspace now remembers the chart grid, which panels are on, which column each sits in, and their order. Verified on the live page: saving a 4-chart workspace, switching to 1 chart and re-applying it restored 4 canvases; clicking 'News in the left column' moved News under Alerts; clicking 'Move Trades up' swapped Trades above Order Book in the right column. Five new tests cover the layout, the side map and the order, including that a stored order never drops a panel and never renders one twice. Commits a5098b0, 1a048e2, ad91c15, 3e7241c, 59169ac and three before them."
+    },
+    {
+      "title": "Drag a panel to position",
+      "evidence": "Each panel carries a grip; dragging it onto another panel places it immediately before that one, and dragging across the middle moves it to the other column at the same time. Proven with a real mouse drag on the served bundle terminal-BG60WWoZ.js: ORDER BOOK moved from first to second, landing before FUNDING AND OPEN INTEREST. Built on pointer events, not HTML5 drag, because a native drag cannot be started from a synthetic gesture and so could not be proven. Commits 4978901, 81aaae3."
+    },
+    {
+      "title": "Depth past the top twelve",
+      "evidence": "Full public book snapshots from OKX, Gate and Bitget, measured as notional inside 1% of the mid with the bid share. Live reading at 19:20:22 on terminal-CAFyp46I.js: OKX $3.57m bid / $2.36m ask at 60% bid share over 800 levels; Gate $432,537 / $225,049 at 66% over 200; Bitget $7.50m / $5.23m at 59% over 300. The panel says three venues are not the market and that a resting order can be pulled. Depth runs on its own 30 second clock. Commit 8f2ed89."
+    },
+    {
+      "title": "Regime detection, scored out of sample",
+      "evidence": "Every bar is labelled from data available at that bar as trend-up, trend-down, range-quiet or range-loud, then each state's usual direction is learned on the first half and scored on the second against the market's own base rate. On BTC/USDT hourly, 1000 bars from Gate: range-quiet +5.1 points of edge over 95 scored bars, range-loud +3.9 over 142, trend-down -21.0 over 146 (wrong-way), trend-up refused as 'sample too small' on 21 learning bars. On the 5m bars loaded in the terminal the strip reads edge -0.9, i.e. nothing. The first version measured the edge against each regime's own share and printed exactly 0.0 everywhere; the real-data run exposed it and the fix is pinned by a test. Commits bbf75f9, 4f2b12f, be8148e."
+    },
+    {
+      "title": "Correlation and beta to a benchmark, measured",
+      "evidence": "Returns, Pearson correlation and beta with the two histories aligned from the end, carrying the count of aligned pairs and refusing a number under ten pairs or against a benchmark that never moved. Five tests: beta 1 and correlation 1 against itself, beta above 1.9 at twice the move, alignment across different history lengths, and the refusals. Commits 454e50d and the one before. Not yet on screen."
     }
   ],
   "inProgress": [
@@ -156,16 +172,16 @@
   ],
   "next": [
     {
-      "title": "Drag a panel to a position",
-      "detail": "Placement and order are clickable and saved; dragging is the missing gesture. Same data, a different input."
+      "title": "Correlation and beta on screen",
+      "detail": "The maths is committed and tested; it needs the benchmark candles fetched alongside the pair and a small block showing correlation, beta and the pair count, per pair against BTC."
+    },
+    {
+      "title": "Liquidation heatmap",
+      "detail": "The last item on the institutional list: liquidation levels and clusters from the public liquidation stream the terminal already reads, drawn as a heat map rather than a list of fills."
     },
     {
       "title": "Skew percentile once there is history",
-      "detail": "Needs a history of 25-delta skew prints; the terminal started reading them today. DVOL already carries a year of daily closes and shows its own percentile."
-    },
-    {
-      "title": "Depth and imbalance past the top-12 book",
-      "detail": "Cumulative depth at 0.1%, 0.5% and 1% and bid/ask pressure per venue, which the order book panel does not show today."
+      "detail": "Needs a history of 25-delta skew prints; the terminal started reading them today."
     }
   ],
   "missing": [
@@ -195,12 +211,16 @@
     }
   ],
   "tests": {
-    "count": 748,
+    "count": 768,
     "files": 51,
-    "at": "2026-12-13T18:36:00+05:30",
+    "at": "2026-12-13T19:30:00+05:30",
     "how": "vitest against the .ts sources, run locally before the commits this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-13T19:30:00+05:30",
+      "what": "Drag-to-position for panels, book depth past the top twelve across three venues, regime detection scored out of sample against the market's own base rate, and correlation/beta maths committed and tested."
+    },
     {
       "at": "2026-12-13T18:36:00+05:30",
       "what": "Composite price in the watchlist and above the chart from one shared spot read, and the terminal's panels made composable: any side panel can change column, change order, and the whole screen saves and reloads with the workspace."
