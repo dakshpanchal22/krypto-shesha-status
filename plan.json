@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T19:30:00+05:30",
+  "updated": "2026-12-13T19:42:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
   "focus": "The terminal now opens as an institutional chart, not a retail one: clean price and volume, the textbook overlays and the rule-based signal panel off by default and one CLASSIC click away, and the price pane measured from the screen so the whole chart fits above the fold at 1600x813. The assistant answers from the chart, the six streamed pairs and their perpetual funding. The terminal never places an order and never shows a forecast without a measured hit rate behind it.",
   "done": [
@@ -150,6 +150,14 @@
     {
       "title": "Correlation and beta to a benchmark, measured",
       "evidence": "Returns, Pearson correlation and beta with the two histories aligned from the end, carrying the count of aligned pairs and refusing a number under ten pairs or against a benchmark that never moved. Five tests: beta 1 and correlation 1 against itself, beta above 1.9 at twice the move, alignment across different history lengths, and the refusals. Commits 454e50d and the one before. Not yet on screen."
+    },
+    {
+      "title": "Correlation and beta to BTC, on screen",
+      "evidence": "Above the chart, on the same bars as the chart: 'Against BTC on the same 5m bars: correlation 0.92, beta 0.85, over 999 aligned returns' measured on ETHUSDT on terminal-BDNShN-3.js. The benchmark is read once per interval rather than polled, the answer is withheld under thirty bars or against a benchmark that never moved, and the line is absent on BTCUSDT itself because correlating BTC with BTC is not a measurement. Commit c12b3bf."
+    },
+    {
+      "title": "Liquidation heat map, measured not modelled",
+      "evidence": "The liquidations panel buckets the fills that actually printed into price bands, red for longs and green for shorts, on one pair's price axis. Live reading on terminal-DycSma2G.js: 48,009 printed 21 fills worth $341.7k of shorts, 47,967 printed 21 fills worth $109.6k of shorts, and the bands are almost entirely green, which is a short squeeze seen from the liquidation side. The panel states it is measured rather than modelled and that a quiet band is a quiet window, not an absence of leverage. A first version bucketed all three majors on one axis and rendered one full band and thirteen empty ones; fixed before it shipped. Commits 8693c42, 1a07673."
     }
   ],
   "inProgress": [
@@ -172,16 +180,16 @@
   ],
   "next": [
     {
-      "title": "Correlation and beta on screen",
-      "detail": "The maths is committed and tested; it needs the benchmark candles fetched alongside the pair and a small block showing correlation, beta and the pair count, per pair against BTC."
-    },
-    {
-      "title": "Liquidation heatmap",
-      "detail": "The last item on the institutional list: liquidation levels and clusters from the public liquidation stream the terminal already reads, drawn as a heat map rather than a list of fills."
-    },
-    {
       "title": "Skew percentile once there is history",
-      "detail": "Needs a history of 25-delta skew prints; the terminal started reading them today."
+      "detail": "Needs a history of 25-delta skew prints; the terminal started reading them today. DVOL already carries a year of daily closes and shows its own percentile."
+    },
+    {
+      "title": "Per-row composites in the watchlist",
+      "detail": "The composite follows the pair on screen today. A composite for every watchlist row means five venue reads per row on every poll, which is a lot of public-endpoint traffic for one column, so it waits for a decision on the poll interval rather than being slipped in."
+    },
+    {
+      "title": "Drag-and-drop slots beyond one column",
+      "detail": "Panels can change column, change order and be dragged into place. Free-form slots that are not simply 'this column, this position' are the remaining piece."
     }
   ],
   "missing": [
@@ -211,12 +219,16 @@
     }
   ],
   "tests": {
-    "count": 768,
+    "count": 773,
     "files": 51,
-    "at": "2026-12-13T19:30:00+05:30",
+    "at": "2026-12-13T19:42:00+05:30",
     "how": "vitest against the .ts sources, run locally before the commits this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-13T19:42:00+05:30",
+      "what": "Correlation and beta to BTC above the chart, and the liquidation heat map built from the fills that actually printed rather than a modelled leverage grid. That completes the institutional list: depth and imbalance, regime scoring, correlation and beta, liquidations."
+    },
     {
       "at": "2026-12-13T19:30:00+05:30",
       "what": "Drag-to-position for panels, book depth past the top twelve across three venues, regime detection scored out of sample against the market's own base rate, and correlation/beta maths committed and tested."
