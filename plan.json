@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-12T06:20:00+05:30",
+  "updated": "2026-12-13T17:34:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
-  "focus": "Every line the asset profile used to leave blank now either shows a real value from a free public source or says in one sentence why it cannot. Venues come from CoinGecko's ticker list, TVL and chains from DeFiLlama, holder count and top-10 concentration from Blockscout's keyless Ethereum explorer. The front door and the phone layout are done. The terminal never places an order.",
+  "focus": "The terminal now opens as an institutional chart, not a retail one: clean price and volume, the textbook overlays and the rule-based signal panel off by default and one CLASSIC click away, and the price pane measured from the screen so the whole chart fits above the fold at 1600x813. The assistant answers from the chart, the six streamed pairs and their perpetual funding. The terminal never places an order and never shows a forecast without a measured hit rate behind it.",
   "done": [
     {
       "title": "Spot venues: all three states proven",
@@ -90,6 +90,22 @@
     {
       "title": "Blank spots closed: venues, protocol TVL and chains, holder distribution",
       "evidence": "On the served bundle terminal-XynKoUEq.js, read off the page in the same command as the capture: the asset profile's Venues table lists twelve venues for bitcoin with live prices and volumes (CoinUp.io 3.36B, BloFin 2.10B, BTCC 1.97B, Pionex 1.58B, Binance 1.31B and seven more), from CoinGecko's public ticker list; the Protocol panel shows AAVE at 13.60B total value locked, +1.59% over 7 days, deployed on 12 chains, from DeFiLlama; the Holders panel shows Chainlink at 1,022,108 holders on Ethereum with the ten largest addresses holding 29.8% of supply, from Blockscout with no key. The section table now reads available for sections 5, 8, 9 and 14 with those sources, and the only section still marked not available is 12, historical events. Matching is guarded: DeFiLlama is queried with the CoinGecko id as its slug and used only when the protocol's symbol or name matches, with a test for the case where the slug resolves to a different asset."
+    },
+    {
+      "title": "Chart drag: a hand cursor and a pan that always works",
+      "evidence": "Measured on the served bundle: the canvas cursor was 'crosshair' in every state on the old bundle and is 'grab' now. Left-drag pans when no tool is armed; right or middle drag pans even with a drawing tool armed, so moving the view never needs the tool put down first. Proven by a real 340px drag on the live page, before and after captures, where the right-edge price moved from 47,693 to 48,560.90 with the same candles. Commit 38cebf6."
+    },
+    {
+      "title": "Institutional default, with the retail stack one click away",
+      "evidence": "EMA20, EMA50, Bollinger, RSI, MACD and the rule-based signal panel are off by default; a CLASSIC button turns all five indicators and the signal panel on or off together. Three unit tests cover the default, the all-or-nothing reading and the toggle touching nothing else. Captured both states on bundle terminal-m_1MSoEo.js. A visitor's own saved workspace keeps his settings."
+    },
+    {
+      "title": "The chart fits the screen",
+      "evidence": "Measured on the live page at 1600x813: chart top moved from y=501 to y=338 and the price pane from 535px to 415px, so its bottom went from 1036 (below the fold) to 753 (on screen, time axis and volume included). The 450px control stack now collapses behind one button at every width and starts collapsed. Bundle terminal-CsnZ76bI.js."
+    },
+    {
+      "title": "The assistant reads the whole board, not just the chart",
+      "evidence": "Asked 'which perps are crowded long right now' on the live site and it answered off real funding, BNBUSDT 0.0064% and DOGEUSDT 0.0090% per 8h, matching the context block it was given. A pair whose venue did not answer is left out with 'no venue answered' rather than given a made-up rate, covered by tests."
     }
   ],
   "inProgress": [
@@ -112,12 +128,20 @@
   ],
   "next": [
     {
-      "title": "Wait for the parent to pick the next milestone",
-      "detail": "The states pass and the chart marks are closed apart from the dead-feed cases and the throttled intro timing. Nothing past this list was started."
+      "title": "Cross-venue basis and funding term structure",
+      "detail": "Spot, perpetual and dated futures across OKX, Binance, Bybit and Bitget, all keyless public endpoints: annualised carry per venue and the curve across expiries, so a basis trade is read off the screen instead of assembled by hand."
     },
     {
-      "title": "Then the paper and alerts review",
-      "detail": "Paper trading and alerts are the two screens a visitor can change state on, so they get the same treatment once the read-only panels are done."
+      "title": "Options implied-vol surface and skew",
+      "detail": "Deribit public API: the surface across strikes and expiries, with 25-delta skew shown against its own 30-day percentile rather than as a bare number."
+    },
+    {
+      "title": "Depth, imbalance and positioning",
+      "detail": "Cumulative depth at 0.1%, 0.5% and 1% and bid/ask pressure per venue, past the top-12 book the terminal shows today."
+    },
+    {
+      "title": "Regime detection with its hit rate",
+      "detail": "Label history by regime, then score how often each regime's next-N-bar move matched its own base rate, out of sample. Every call ships with its hit rate and sample size, and says 'sample too small to read' when it is. No forecast is shown without those two numbers."
     }
   ],
   "missing": [
@@ -147,12 +171,16 @@
     }
   ],
   "tests": {
-    "count": 714,
+    "count": 722,
     "files": 51,
-    "at": "2026-12-12T06:15:00+05:30",
-    "how": "vitest against the .ts sources, run locally before the commit this page was built from. Not re-run in your browser."
+    "at": "2026-12-13T17:34:00+05:30",
+    "how": "vitest against the .ts sources, run locally before the commits this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-13T17:34:00+05:30",
+      "what": "Retail feel removed and the chart fixed: institutional default with the CLASSIC stack one click away, a draggable chart with a hand cursor and a right-drag pan that works with a tool armed, the control stack collapsed at every width, and the price pane measured from the screen so the whole chart is above the fold. Assistant widened to the full board plus funding."
+    },
     {
       "at": "2026-12-11T18:56:00+05:30",
       "what": "Logo intro shortened and made skippable, with performance marks proving it paints first and leaves when the chart is ready. Captures of the intro, the cross-fade over an already-painted chart, and the terminal after it."
