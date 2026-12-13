@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T17:56:00+05:30",
+  "updated": "2026-12-13T18:16:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
   "focus": "The terminal now opens as an institutional chart, not a retail one: clean price and volume, the textbook overlays and the rule-based signal panel off by default and one CLASSIC click away, and the price pane measured from the screen so the whole chart fits above the fold at 1600x813. The assistant answers from the chart, the six streamed pairs and their perpetual funding. The terminal never places an order and never shows a forecast without a measured hit rate behind it.",
   "done": [
@@ -118,6 +118,14 @@
     {
       "title": "Security master and the first composite price",
       "evidence": "Identity is (venue, market, symbol as the venue writes it), so one asset spans venues without merging instruments, and a symbol that cannot be split into base and quote is refused rather than guessed. Nine tests. First use on the live Basis tab: 'Composite BTC: 47,667.25 from 4 spot venues, 3 gave no price, venues 4.4 bps apart (median, because no venue reported 24h volume in this read)', with Coinbase's BTCUSD excluded and named because USD is not USDT. Commits 0c879ac, b3d9ccd, c08c79f, 0a6b708."
+    },
+    {
+      "title": "Keyboard first: one line for a pair or a function key",
+      "evidence": "Ctrl+K or / opens it from anywhere, Escape closes it. Verified on the served bundle terminal-VGDIVw8o.js: typing ETHUSDT and pressing Enter moved the chart to 'ETHUSDT 5m chart'; typing F13 moved the hash to #/basis and rendered the Basis heading; a bare 'sol' offers Chart SOLUSDT; a section name beats a ticker, so five-letter words are not read as symbols. It reads the same TABS list the nav renders and the same pair rule the compare box uses, and it stays open with a message when nothing matches instead of closing as if something ran. Commits c0e8992, db4cb3f, 61ff377."
+    },
+    {
+      "title": "25-delta skew across the whole term",
+      "evidence": "On the Options tab, from Deribit's public marks: risk reversal -6.1 pts at 0.8 days, -10.1 at 1.8, -11.5 at 4.8, -13.9 at 11.8, -14.3 at 46.8, -13.7 at 74.8, -13.4 at 102.8, -11.3 at 193.8, -10.5 at 284.8, with the butterfly positive throughout. Each row is priced against its own expiry's forward, a row with no wide enough quote pair says n/a instead of dropping out, and the method note says the deltas are computed here from mark IV rather than taken from the venue. Commit 5cc71df."
     }
   ],
   "inProgress": [
@@ -140,20 +148,16 @@
   ],
   "next": [
     {
-      "title": "Composite pricing everywhere it changes the reading",
-      "detail": "Watchlist row, chart header and asset page all state the composite with the venue breakdown under it, on top of the security master that now exists. This is pillar 2 of the Bloomberg direction."
+      "title": "Composite pricing in the watchlist row and the chart header",
+      "detail": "The composite is live on the Basis tab and the Terminal's spot panel. The watchlist and chart header need the per-venue quotes lifted into the page so there is one fetch, not two; that is a data change first and a display change second."
     },
     {
       "title": "Composable panels with saved layouts",
-      "detail": "Any panel in any slot, in a grid the visitor builds and reloads. Pillar 3. The workspace storage that already remembers indicators and drawings is the base it extends."
+      "detail": "Any panel in any slot, in a grid the visitor builds and reloads. Pillar 3. The workspace storage that already remembers indicators, drawings and panel visibility is the base it extends."
     },
     {
-      "title": "Keyboard first",
-      "detail": "Type a symbol and a function key and land on it, without the mouse. Pillar 4."
-    },
-    {
-      "title": "Options implied-vol surface and skew",
-      "detail": "Deribit public API: the surface across strikes and expiries, with 25-delta skew shown against its own 30-day percentile rather than as a bare number."
+      "title": "Skew percentile once there is history",
+      "detail": "The 30-day percentile of 25-delta skew needs a history of skew prints; this terminal started reading them today. DVOL already has a year of daily closes and shows its own percentile. Skew gets the same treatment when there is something to measure, and the panel says so until then."
     }
   ],
   "missing": [
@@ -185,10 +189,14 @@
   "tests": {
     "count": 741,
     "files": 51,
-    "at": "2026-12-13T17:56:00+05:30",
+    "at": "2026-12-13T18:16:00+05:30",
     "how": "vitest against the .ts sources, run locally before the commits this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-13T18:16:00+05:30",
+      "what": "Keyboard-first jump line, and the 25-delta skew across the whole term on the Options tab. Also removed a duplicate: the delta and skew maths I started writing already existed in options.ts, so the attempt was reverted rather than shipped as a second way to compute the same number."
+    },
     {
       "at": "2026-12-13T17:56:00+05:30",
       "what": "Institutional pass: the retail indicator stack removed from the interface entirely, the dated-futures term structure and funding history built on the Basis tab, and the security master with its first composite price. Every number on screen is either measured from a venue's own answer or labelled as an assumption, and a venue that did not answer is named rather than drawn as an empty panel."
