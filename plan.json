@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T18:16:00+05:30",
+  "updated": "2026-12-13T18:36:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
   "focus": "The terminal now opens as an institutional chart, not a retail one: clean price and volume, the textbook overlays and the rule-based signal panel off by default and one CLASSIC click away, and the price pane measured from the screen so the whole chart fits above the fold at 1600x813. The assistant answers from the chart, the six streamed pairs and their perpetual funding. The terminal never places an order and never shows a forecast without a measured hit rate behind it.",
   "done": [
@@ -126,6 +126,14 @@
     {
       "title": "25-delta skew across the whole term",
       "evidence": "On the Options tab, from Deribit's public marks: risk reversal -6.1 pts at 0.8 days, -10.1 at 1.8, -11.5 at 4.8, -13.9 at 11.8, -14.3 at 46.8, -13.7 at 74.8, -13.4 at 102.8, -11.3 at 193.8, -10.5 at 284.8, with the butterfly positive throughout. Each row is priced against its own expiry's forward, a row with no wide enough quote pair says n/a instead of dropping out, and the method note says the deltas are computed here from mark IV rather than taken from the venue. Commit 5cc71df."
+    },
+    {
+      "title": "The composite price in the watchlist and above the chart",
+      "evidence": "Both lines carry the same number because they read one shared per-symbol spot read (fetchSpotCached, 10 second window), so the spot panel, the header and the watchlist do not each ask five venues the same question. Verified on terminal-CXfTt9ZZ.js: 'Composite BTCUSDT: 47,715.18 from 4 venues, 4.7 bps apart (median of the venues that answered...). Coinbase quotes in USD and is left out.' and the watchlist line saying LAST is the Binance stream only. Commits 4704e1a, 46ffbe6, 6cc88df, f8ec782, e5cc20c."
+    },
+    {
+      "title": "Composable panels: side placement, order, and a saved layout",
+      "evidence": "A workspace now remembers the chart grid, which panels are on, which column each sits in, and their order. Verified on the live page: saving a 4-chart workspace, switching to 1 chart and re-applying it restored 4 canvases; clicking 'News in the left column' moved News under Alerts; clicking 'Move Trades up' swapped Trades above Order Book in the right column. Five new tests cover the layout, the side map and the order, including that a stored order never drops a panel and never renders one twice. Commits a5098b0, 1a048e2, ad91c15, 3e7241c, 59169ac and three before them."
     }
   ],
   "inProgress": [
@@ -148,16 +156,16 @@
   ],
   "next": [
     {
-      "title": "Composite pricing in the watchlist row and the chart header",
-      "detail": "The composite is live on the Basis tab and the Terminal's spot panel. The watchlist and chart header need the per-venue quotes lifted into the page so there is one fetch, not two; that is a data change first and a display change second."
-    },
-    {
-      "title": "Composable panels with saved layouts",
-      "detail": "Any panel in any slot, in a grid the visitor builds and reloads. Pillar 3. The workspace storage that already remembers indicators, drawings and panel visibility is the base it extends."
+      "title": "Drag a panel to a position",
+      "detail": "Placement and order are clickable and saved; dragging is the missing gesture. Same data, a different input."
     },
     {
       "title": "Skew percentile once there is history",
-      "detail": "The 30-day percentile of 25-delta skew needs a history of skew prints; this terminal started reading them today. DVOL already has a year of daily closes and shows its own percentile. Skew gets the same treatment when there is something to measure, and the panel says so until then."
+      "detail": "Needs a history of 25-delta skew prints; the terminal started reading them today. DVOL already carries a year of daily closes and shows its own percentile."
+    },
+    {
+      "title": "Depth and imbalance past the top-12 book",
+      "detail": "Cumulative depth at 0.1%, 0.5% and 1% and bid/ask pressure per venue, which the order book panel does not show today."
     }
   ],
   "missing": [
@@ -187,12 +195,16 @@
     }
   ],
   "tests": {
-    "count": 741,
+    "count": 748,
     "files": 51,
-    "at": "2026-12-13T18:16:00+05:30",
+    "at": "2026-12-13T18:36:00+05:30",
     "how": "vitest against the .ts sources, run locally before the commits this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-13T18:36:00+05:30",
+      "what": "Composite price in the watchlist and above the chart from one shared spot read, and the terminal's panels made composable: any side panel can change column, change order, and the whole screen saves and reloads with the workspace."
+    },
     {
       "at": "2026-12-13T18:16:00+05:30",
       "what": "Keyboard-first jump line, and the 25-delta skew across the whole term on the Options tab. Also removed a duplicate: the delta and skew maths I started writing already existed in options.ts, so the attempt was reverted rather than shipped as a second way to compute the same number."
