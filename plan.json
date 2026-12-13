@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T17:34:00+05:30",
+  "updated": "2026-12-13T17:56:00+05:30",
   "what": "Krypto Shesha is a crypto market research terminal: public market data read from the browser, no orders, no keys, no advice. This page is its project status, kept in its own repository.",
   "focus": "The terminal now opens as an institutional chart, not a retail one: clean price and volume, the textbook overlays and the rule-based signal panel off by default and one CLASSIC click away, and the price pane measured from the screen so the whole chart fits above the fold at 1600x813. The assistant answers from the chart, the six streamed pairs and their perpetual funding. The terminal never places an order and never shows a forecast without a measured hit rate behind it.",
   "done": [
@@ -106,6 +106,18 @@
     {
       "title": "The assistant reads the whole board, not just the chart",
       "evidence": "Asked 'which perps are crowded long right now' on the live site and it answered off real funding, BNBUSDT 0.0064% and DOGEUSDT 0.0090% per 8h, matching the context block it was given. A pair whose venue did not answer is left out with 'no venue answered' rather than given a made-up rate, covered by tests."
+    },
+    {
+      "title": "The retail stack is off the interface",
+      "evidence": "The CLASSIC button and the twenty-two textbook indicators are removed from the UI, not hidden behind a toggle: the indicator row now reads VWAP, Vol profile, Session levels, VP setups, HMA21, Volume, Cum delta, Big prints, Events. Proven on the served bundle terminal-BFCf8Y4r.js, where the string CLASSIC appears zero times, and on the live page where the button does not exist. The code stays in git. Commit a5ddcfc."
+    },
+    {
+      "title": "Dated-futures term structure and funding history",
+      "evidence": "On the Basis tab: Gate's USDT-margined delivery curve priced at the venue's mark (not last trade, which was stale by 6,000 on the near contract and produced a -662%/yr nonsense figure), with the venue's own basis rate beside each point as a second opinion, within 45 bps on all three contracts. Funding windows from OKX's settled prints: 7 days, 21 prints, 48% positive, -1.53%/yr; 30 days, 90 prints, 66% positive, +1.64%/yr, each with its coverage. Binance futures (451) and Bybit (403) are named as unreadable from this machine instead of drawn as empty curves. Commits 7b89040, b3c3927."
+    },
+    {
+      "title": "Security master and the first composite price",
+      "evidence": "Identity is (venue, market, symbol as the venue writes it), so one asset spans venues without merging instruments, and a symbol that cannot be split into base and quote is refused rather than guessed. Nine tests. First use on the live Basis tab: 'Composite BTC: 47,667.25 from 4 spot venues, 3 gave no price, venues 4.4 bps apart (median, because no venue reported 24h volume in this read)', with Coinbase's BTCUSD excluded and named because USD is not USDT. Commits 0c879ac, b3d9ccd, c08c79f, 0a6b708."
     }
   ],
   "inProgress": [
@@ -128,20 +140,20 @@
   ],
   "next": [
     {
-      "title": "Cross-venue basis and funding term structure",
-      "detail": "Spot, perpetual and dated futures across OKX, Binance, Bybit and Bitget, all keyless public endpoints: annualised carry per venue and the curve across expiries, so a basis trade is read off the screen instead of assembled by hand."
+      "title": "Composite pricing everywhere it changes the reading",
+      "detail": "Watchlist row, chart header and asset page all state the composite with the venue breakdown under it, on top of the security master that now exists. This is pillar 2 of the Bloomberg direction."
+    },
+    {
+      "title": "Composable panels with saved layouts",
+      "detail": "Any panel in any slot, in a grid the visitor builds and reloads. Pillar 3. The workspace storage that already remembers indicators and drawings is the base it extends."
+    },
+    {
+      "title": "Keyboard first",
+      "detail": "Type a symbol and a function key and land on it, without the mouse. Pillar 4."
     },
     {
       "title": "Options implied-vol surface and skew",
       "detail": "Deribit public API: the surface across strikes and expiries, with 25-delta skew shown against its own 30-day percentile rather than as a bare number."
-    },
-    {
-      "title": "Depth, imbalance and positioning",
-      "detail": "Cumulative depth at 0.1%, 0.5% and 1% and bid/ask pressure per venue, past the top-12 book the terminal shows today."
-    },
-    {
-      "title": "Regime detection with its hit rate",
-      "detail": "Label history by regime, then score how often each regime's next-N-bar move matched its own base rate, out of sample. Every call ships with its hit rate and sample size, and says 'sample too small to read' when it is. No forecast is shown without those two numbers."
     }
   ],
   "missing": [
@@ -171,12 +183,16 @@
     }
   ],
   "tests": {
-    "count": 722,
+    "count": 741,
     "files": 51,
-    "at": "2026-12-13T17:34:00+05:30",
+    "at": "2026-12-13T17:56:00+05:30",
     "how": "vitest against the .ts sources, run locally before the commits this page was built from. Not re-run in your browser."
   },
   "recent": [
+    {
+      "at": "2026-12-13T17:56:00+05:30",
+      "what": "Institutional pass: the retail indicator stack removed from the interface entirely, the dated-futures term structure and funding history built on the Basis tab, and the security master with its first composite price. Every number on screen is either measured from a venue's own answer or labelled as an assumption, and a venue that did not answer is named rather than drawn as an empty panel."
+    },
     {
       "at": "2026-12-13T17:34:00+05:30",
       "what": "Retail feel removed and the chart fixed: institutional default with the CLASSIC stack one click away, a draggable chart with a hand cursor and a right-drag pan that works with a tool armed, the control stack collapsed at every width, and the price pane measured from the screen so the whole chart is above the fold. Assistant widened to the full board plus funding."
